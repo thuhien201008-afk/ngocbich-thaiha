@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nghề Nhiếp Ảnh Gia - Giới Thiệu</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --pink:#f7a8c4; --soft-pink:#fce4ec; --lilac:#d8b4f8;
+    --peach:#ffd6b0; --cream:#fff9f0; --dark:#2d1a2e;
+    --text:#3d2545; --accent:#e879a0;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--text);overflow-x:hidden;}
+
+  /* ── CREATOR BAR ── */
+  .creator-bar{
+    background:linear-gradient(90deg,#f7a8c4,#d8b4f8,#ffd6b0,#f7a8c4);
+    background-size:300% 300%;animation:gflow 4s ease infinite;
+    text-align:center;padding:11px 20px;font-size:1rem;color:var(--dark);
+  }
+  @keyframes gflow{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+  .creator-bar strong{font-family:'Dancing Script',cursive;font-size:1.18rem;color:#7c2d6f;}
+
+  /* ── NAV ── */
+  header{
+    position:sticky;top:0;z-index:100;
+    background:rgba(255,249,240,0.92);backdrop-filter:blur(14px);
+    border-bottom:2px solid #f7c8da;padding:13px 40px;
+    display:flex;justify-content:space-between;align-items:center;
+  }
+  .nav-logo{font-family:'Dancing Script',cursive;font-size:1.6rem;color:var(--accent);}
+  nav a{
+    text-decoration:none;font-size:.88rem;color:var(--text);font-weight:500;
+    margin-left:22px;position:relative;transition:color .2s;
+  }
+  nav a::after{content:'';position:absolute;bottom:-2px;left:0;width:0;height:2px;background:var(--accent);transition:width .3s;border-radius:2px;}
+  nav a:hover{color:var(--accent);}
+  nav a:hover::after{width:100%;}
+
+  /* ── HERO ── */
+  .hero{
+    min-height:420px;display:flex;align-items:center;justify-content:center;
+    position:relative;overflow:hidden;text-align:center;color:white;
+    background:linear-gradient(135deg,#2d1a2e,#6b21a8,#1e1b4b);
+  }
+  .hero-bg{position:absolute;inset:0;background-size:cover;background-position:center;opacity:.35;}
+  .hero-content{position:relative;z-index:2;padding:40px 20px;max-width:750px;}
+  .hero-tag{display:inline-block;background:rgba(247,168,196,.25);border:1px solid rgba(247,168,196,.5);color:var(--pink);font-size:.75rem;font-weight:700;padding:5px 18px;border-radius:30px;margin-bottom:20px;letter-spacing:1.5px;text-transform:uppercase;}
+  .hero h2{font-family:'Playfair Display',serif;font-size:clamp(2.4rem,6vw,4.2rem);line-height:1.15;margin-bottom:14px;}
+  .hero h2 em{font-style:italic;color:var(--pink);display:block;}
+  .hero p{font-family:'Dancing Script',cursive;font-size:1.45rem;color:rgba(255,255,255,.85);}
+
+  /* ── SECTION HELPERS ── */
+  .sec{padding:76px 40px;max-width:1100px;margin:0 auto;}
+  .slabel{font-size:.74rem;letter-spacing:2px;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:10px;}
+  .stitle{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,4vw,2.8rem);color:var(--dark);margin-bottom:14px;}
+  .sdesc{font-size:1rem;color:#7a5a85;line-height:1.9;margin-bottom:40px;}
+
+  /* ── ABOUT ── */
+  .about-wrap{display:grid;grid-template-columns:1fr 1fr;gap:52px;align-items:center;}
+  .about-img{border-radius:24px;overflow:hidden;box-shadow:0 20px 60px rgba(180,100,160,.22);position:relative;}
+  .about-img img{width:100%;height:400px;object-fit:cover;display:block;}
+  .about-img .badge{position:absolute;bottom:20px;right:20px;background:white;border-radius:16px;padding:12px 18px;text-align:center;box-shadow:0 4px 16px rgba(0,0,0,.12);}
+  .badge .bnum{font-family:'Dancing Script',cursive;font-size:1.9rem;color:var(--accent);line-height:1;}
+  .badge .btxt{font-size:.72rem;color:#7a5a85;font-weight:600;}
+  .about-text p{font-size:1rem;line-height:1.9;color:#6b4c7a;margin-bottom:14px;}
+  .pills{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;}
+  .pill{background:white;border:1.5px solid #f7a8c4;border-radius:30px;padding:7px 18px;font-size:.83rem;font-weight:600;color:var(--accent);}
+
+  /* ── SKILL CARDS ── */
+  .alt-bg{background:linear-gradient(135deg,#fce4ec 0%,#f3e8ff 100%);padding:76px 40px;}
+  .skills-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:20px;}
+  .skill-card{background:white;border-radius:20px;padding:28px 22px;border:1px solid #f7e0ea;transition:transform .3s,box-shadow .3s;position:relative;overflow:hidden;}
+  .skill-card::before{content:'';position:absolute;top:0;left:0;width:100%;height:3px;background:linear-gradient(90deg,#f7a8c4,#d8b4f8);}
+  .skill-card:hover{transform:translateY(-5px);box-shadow:0 12px 36px rgba(180,100,160,.18);}
+  .skill-icon{font-size:2.2rem;margin-bottom:14px;}
+  .skill-card h3{font-family:'Playfair Display',serif;font-size:1.05rem;color:var(--dark);margin-bottom:8px;}
+  .skill-card p{font-size:.88rem;color:#7a5a85;line-height:1.65;}
+
+  /* ── TYPE CARDS ── */
+  .types-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:22px;}
+  .type-card{background:white;border-radius:20px;overflow:hidden;box-shadow:0 4px 20px rgba(180,100,160,.1);transition:transform .3s,box-shadow .3s;border:1px solid #f7e0ea;}
+  .type-card:hover{transform:translateY(-6px);box-shadow:0 14px 40px rgba(180,100,160,.22);}
+  .type-img{height:180px;overflow:hidden;}
+  .type-img img{width:100%;height:180px;object-fit:cover;display:block;}
+  .type-body{padding:20px;}
+  .type-body h3{font-family:'Playfair Display',serif;font-size:1.1rem;color:var(--dark);margin-bottom:8px;}
+  .type-body p{font-size:.9rem;color:#7a5a85;line-height:1.7;}
+
+  /* ── DARK SECTION (timeline) ── */
+  .dark-sec{background:var(--dark);padding:76px 40px;}
+  .dark-sec .stitle{color:white;}
+  .dark-sec .sdesc{color:#c9a8d8;}
+  .dark-sec .slabel{color:var(--pink);}
+  .timeline{max-width:700px;margin:0 auto;position:relative;padding-left:32px;}
+  .timeline::before{content:'';position:absolute;left:7px;top:0;bottom:0;width:2px;background:linear-gradient(to bottom,var(--pink),var(--lilac));border-radius:2px;}
+  .titem{position:relative;margin-bottom:32px;background:rgba(255,255,255,.07);border:1px solid rgba(247,168,196,.2);border-radius:18px;padding:24px 24px 22px;}
+  .titem::before{content:'';position:absolute;left:-28px;top:22px;width:14px;height:14px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px rgba(45,26,46,.8);}
+  .titem h3{font-family:'Playfair Display',serif;font-size:1.1rem;color:#f7d8e8;margin-bottom:8px;}
+  .titem p{font-size:.9rem;color:#b39cc0;line-height:1.7;}
+
+  /* ── OPP SECTION ── */
+  .opp-sec{background:linear-gradient(135deg,#fff0f7,#f3e8ff);padding:76px 40px;}
+  .opp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:22px;}
+  .opp-card{background:white;border-radius:20px;padding:28px;border:1px solid #f7e0ea;transition:transform .3s;position:relative;overflow:hidden;}
+  .opp-card::before{content:'';position:absolute;top:0;left:0;width:100%;height:3px;background:linear-gradient(90deg,#f7a8c4,#d8b4f8);}
+  .opp-card:hover{transform:translateY(-5px);box-shadow:0 12px 36px rgba(180,100,160,.18);}
+  .opp-num{font-family:'Playfair Display',serif;font-size:3.5rem;font-weight:700;color:var(--soft-pink);position:absolute;top:8px;right:16px;line-height:1;}
+  .opp-card h3{font-family:'Playfair Display',serif;font-size:1.15rem;color:var(--dark);margin-bottom:12px;}
+  .opp-card ul{list-style:none;}
+  .opp-card li{padding:7px 0;border-bottom:1px solid #f7e0ea;font-size:.9rem;color:#7a5a85;}
+  .opp-card li:last-child{border-bottom:none;}
+  .opp-card li::before{content:'✦ ';color:var(--accent);font-size:.75rem;}
+
+  /* ── ADVICE ── */
+  .adv-sec{background:var(--dark);padding:76px 40px;}
+  .adv-sec .stitle{color:white;}
+  .adv-sec .sdesc{color:#c9a8d8;}
+  .adv-sec .slabel{color:var(--pink);}
+  .adv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px;max-width:1100px;margin:0 auto;}
+  .adv-card{background:rgba(255,255,255,.07);border:1px solid rgba(247,168,196,.18);border-radius:18px;padding:28px;transition:background .3s;}
+  .adv-card:hover{background:rgba(255,255,255,.12);}
+  .adv-num{font-family:'Dancing Script',cursive;font-size:3rem;color:var(--pink);line-height:1;margin-bottom:10px;}
+  .adv-card h4{font-size:.95rem;font-weight:600;color:#f7d8e8;margin-bottom:8px;}
+  .adv-card p{font-size:.87rem;color:#b39cc0;line-height:1.65;}
+
+  /* ── QUOTE ── */
+  .quote-sec{background:linear-gradient(135deg,#e879a0,#b97dd4);text-align:center;padding:64px 20px;color:white;}
+  .quote-sec p{font-family:'Playfair Display',serif;font-size:1.5rem;font-style:italic;max-width:680px;margin:0 auto 14px;line-height:1.6;}
+  .quote-sec span{font-size:.88rem;opacity:.8;}
+
+  /* ── FOOTER ── */
+  footer{background:linear-gradient(135deg,#fce4ec,#f3e8ff);text-align:center;padding:52px 20px 36px;border-top:1px solid #f7c8da;}
+  .flogo{font-family:'Dancing Script',cursive;font-size:2.4rem;color:var(--accent);margin-bottom:10px;}
+  footer p{font-size:.9rem;color:#7a5a85;margin-bottom:5px;}
+  .fcreators{margin-top:22px;display:inline-block;background:white;border-radius:16px;padding:16px 30px;border:1.5px solid var(--pink);}
+  .fcreators p{font-size:.9rem;color:var(--text);margin:3px 0;}
+  .fcreators strong{color:var(--accent);}
+
+  /* ── BACK TO TOP ── */
+  .totop{position:fixed;bottom:30px;right:30px;width:50px;height:50px;background:linear-gradient(135deg,#e879a0,#b97dd4);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.3rem;color:white;box-shadow:0 4px 20px rgba(232,121,160,.5);cursor:pointer;text-decoration:none;animation:pulse 2s ease-in-out infinite;z-index:99;}
+  @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
+
+  /* ── FADE IN ── */
+  .fi{opacity:0;transform:translateY(26px);transition:opacity .6s ease,transform .6s ease;}
+  .fi.vis{opacity:1;transform:translateY(0);}
+
+  @media(max-width:768px){
+    .about-wrap{grid-template-columns:1fr;}
+    header{padding:12px 20px;flex-direction:column;gap:8px;}
+    nav a{margin:0 10px;}
+    .sec,.alt-bg,.dark-sec,.opp-sec,.adv-sec{padding:56px 20px;}
+  }
+</style>
+</head>
+<body>
+
+<!-- CREATOR BAR -->
+<div class="creator-bar">
+  ✦ <strong>Võ Thái Hà</strong> &amp; <strong>Ngô Ngọc Bích</strong> — 12B1 ✦
+</div>
+
+<!-- HEADER -->
+<header>
+  <div class="nav-logo">📷 Nhiếp Ảnh Gia</div>
+  <nav>
+    <a href="#gioi-thieu">Giới thiệu</a>
+    <a href="#ky-nang">Kỹ năng</a>
+    <a href="#loai-hinh">Thể loại</a>
+    <a href="#lo-trinh">Lộ trình</a>
+    <a href="#co-hoi">Cơ hội</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg" style="background-image:url('https://i.ibb.co/LzNG5NkC/z7591071239980-53bb572d5582d143785bfa02f937fee6.jpg');"></div>
+  <div class="hero-content">
+    <div class="hero-tag">✦ khám phá nghề nghiệp ✦</div>
+    <h2>Nghề<em>Nhiếp Ảnh Gia</em></h2>
+    <p>~ Một bức ảnh có thể kể câu chuyện mà nghìn lời không thể nói hết ~</p>
+  </div>
+</section>
+
+<!-- GIỚI THIỆU -->
+<section id="gioi-thieu">
+  <div class="sec">
+    <div class="about-wrap">
+      <div class="about-img fi">
+        <img src="https://i.ibb.co/LzNG5NkC/z7591071239980-53bb572d5582d143785bfa02f937fee6.jpg" alt="Nhiếp ảnh gia">
+        <div class="badge"><div class="bnum">📸</div><div class="btxt">Nghề đam mê</div></div>
+      </div>
+      <div class="about-text fi">
+        <div class="slabel">✦ nhiếp ảnh gia là gì?</div>
+        <h2 class="stitle">Người kể chuyện bằng ánh sáng</h2>
+        <p>Nhiếp Ảnh Gia là người sử dụng máy ảnh để ghi lại hình ảnh, lưu giữ những khoảnh khắc đẹp, những cảm xúc chân thật của cuộc sống.</p>
+        <p>Nghề này đòi hỏi sự quan sát tinh tế, óc nghệ thuật và khả năng sáng tạo cao. Mỗi bức ảnh không chỉ đơn thuần là hình ảnh, mà còn là câu chuyện, là cảm xúc, là ký ức.</p>
+        <p>Nhiếp Ảnh Gia có thể làm việc theo nhiều lĩnh vực: chụp hình cưới, chụp hình sản phẩm, chụp phong cảnh, chụp chân dung, hay làm việc cho tạp chí, báo chí.</p>
+        <div class="pills">
+          <span class="pill">📸 Ra đời 1839</span>
+          <span class="pill">🌍 Hàng tỷ ảnh/ngày</span>
+          <span class="pill">🎨 Nghệ thuật & Kỹ thuật</span>
+          <span class="pill">💡 Ánh sáng là ngôn ngữ</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- KỸ NĂNG -->
+<section id="ky-nang" class="alt-bg">
+  <div style="max-width:1100px;margin:0 auto;">
+    <div class="slabel">✦ kỹ năng cần có</div>
+    <h2 class="stitle fi">Kỹ Năng Cần Thiết</h2>
+    <p class="sdesc fi">Nhiếp ảnh không chỉ là biết bấm máy — đây là tổng hợp của nhiều kỹ năng cả kỹ thuật lẫn nghệ thuật.</p>
+    <div class="skills-grid">
+      <div class="skill-card fi"><div class="skill-icon">👁️</div><h3>Quan sát</h3><p>Nhìn thấy vẻ đẹp trong những điều bình thường nhất</p></div>
+      <div class="skill-card fi"><div class="skill-icon">🎨</div><h3>Thẩm mỹ</h3><p>Hiểu về bố cục, màu sắc, ánh sáng để tạo ra những bức ảnh đẹp</p></div>
+      <div class="skill-card fi"><div class="skill-icon">⚙️</div><h3>Kỹ thuật</h3><p>Nắm vững cách sử dụng máy ảnh, lens, ánh sáng chuyên nghiệp</p></div>
+      <div class="skill-card fi"><div class="skill-icon">💻</div><h3>Chỉnh sửa</h3><p>Sử dụng Lightroom, Photoshop để hoàn thiện bức ảnh sau khi chụp</p></div>
+      <div class="skill-card fi"><div class="skill-icon">🤝</div><h3>Giao tiếp</h3><p>Kỹ năng làm việc với khách hàng, hướng dẫn model tạo dáng</p></div>
+      <div class="skill-card fi"><div class="skill-icon">🧘</div><h3>Kiên nhẫn</h3><p>Chờ đợi ánh sáng hoàn hảo, khoảnh khắc đẹp đúng thời điểm</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- THỂ LOẠI -->
+<section id="loai-hinh">
+  <div class="sec">
+    <div class="slabel">✦ thể loại</div>
+    <h2 class="stitle fi">Các Thể Loại Nhiếp Ảnh</h2>
+    <p class="sdesc fi">Nhiếp ảnh có vô vàn thể loại — mỗi loại đòi hỏi kỹ năng riêng và kể một câu chuyện khác nhau.</p>
+    <div class="types-grid">
+      <div class="type-card fi">
+        <div class="type-img"><img src="https://i.ibb.co/JW5bzR8y/z7591071261740-b2a203cf4420c0d2a8301fb3cf6ffeed.jpg" alt="Chụp cưới"></div>
+        <div class="type-body"><h3>💒 Chụp Cưới</h3><p>Ghi lại khoảnh khắc hạnh phúc của các cặp đôi trong ngày trọng đại</p></div>
+      </div>
+      <div class="type-card fi">
+        <div class="type-img"><img src="https://i.ibb.co/k6qjRHnQ/z7591071254706-04ec4bf3594f84a5e47d270af52f4bfa.jpg" alt="Chụp sản phẩm"></div>
+        <div class="type-body"><h3>🛍️ Chụp Sản Phẩm</h3><p>Chụp hình cho shop, catalogue, quảng cáo thương mại chuyên nghiệp</p></div>
+      </div>
+      <div class="type-card fi">
+        <div class="type-img"><img src="https://i.ibb.co/v4W5pg66/z7591071251767-ef1176f90e0f0e5d256a9e52027f246b.jpg" alt="Phong cảnh"></div>
+        <div class="type-body"><h3>🏞️ Phong Cảnh</h3><p>Chụp thiên nhiên, cảnh đẹp môi trường, hoàng hôn, bình minh</p></div>
+      </div>
+      <div class="type-card fi">
+        <div class="type-img"><img src="https://i.ibb.co/gFBYsmKq/z7591071246938-24ca05ea69f6302ff2b97548a13090cf.jpg" alt="Chân dung"></div>
+        <div class="type-body"><h3>👤 Chân Dung</h3><p>Chụp chân dung cá nhân, hồ sơ, nghệ thuật thời trang</p></div>
+      </div>
+      <div class="type-card fi">
+        <div class="type-img"><img src="https://i.ibb.co/yxcSQkx/z7591071263420-57c05a1d6fab1b88d398d352ba0a2977.jpg" alt="Báo chí"></div>
+        <div class="type-body"><h3>📰 Báo Chí</h3><p>Ghi lại sự kiện, tin tức thời sự quan trọng cho báo và tạp chí</p></div>
+      </div>
+      <div class="type-card fi">
+        <div class="type-img"><img src="https://i.ibb.co/YTtnHtZy/z7591071245959-8c4eba540ab419635f5e11a48ae9da85.jpg" alt="Thực phẩm"></div>
+        <div class="type-body"><h3>🍔 Thực Phẩm</h3><p>Chụp món ăn cho nhà hàng, menu, mạng xã hội và tạp chí ẩm thực</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LỘ TRÌNH -->
+<section id="lo-trinh" class="dark-sec">
+  <div style="max-width:1100px;margin:0 auto;">
+    <div class="slabel">✦ lộ trình</div>
+    <h2 class="stitle fi">Lộ Trình Trở Thành Nhiếp Ảnh Gia</h2>
+    <p class="sdesc fi">Từ người mới bắt đầu đến nhiếp ảnh gia chuyên nghiệp — mỗi bước đều quan trọng.</p>
+    <div class="timeline">
+      <div class="titem fi"><h3>Bước 1: Học kiến thức cơ bản</h3><p>Tìm hiểu về máy ảnh, các thông số (ISO, khẩu độ, tốc độ màn trập), bố cục ảnh.</p></div>
+      <div class="titem fi"><h3>Bước 2: Mua thiết bị phù hợp</h3><p>Bắt đầu với máy ảnh cơ bản hoặc thậm chí điện thoại smartphone chất lượng cao.</p></div>
+      <div class="titem fi"><h3>Bước 3: Thực hành mỗi ngày</h3><p>Chụp thật nhiều, thử nghiệm nhiều góc độ, ánh sáng khác nhau.</p></div>
+      <div class="titem fi"><h3>Bước 4: Học chỉnh sửa ảnh</h3><p>Làm quen với Lightroom, Photoshop để hoàn thiện bức ảnh.</p></div>
+      <div class="titem fi"><h3>Bước 5: Xây dựng portfolio</h3><p>Tập hợp những bức ảnh đẹp nhất, tạo album online hoặc fanpage.</p></div>
+      <div class="titem fi"><h3>Bước 6: Nhận đơn hàng đầu tiên</h3><p>Bắt đầu với chụp cho bạn bè, người quen với giá cả phải chăng.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CƠ HỘI -->
+<section id="co-hoi" class="opp-sec">
+  <div style="max-width:1100px;margin:0 auto;">
+    <div class="slabel">✦ cơ hội việc làm</div>
+    <h2 class="stitle fi">Cơ Hội Việc Làm</h2>
+    <p class="sdesc fi">Nhiếp ảnh mở ra nhiều con đường sự nghiệp đa dạng — từ studio đến freelance và truyền thông.</p>
+    <div class="opp-grid">
+      <div class="opp-card fi">
+        <div class="opp-num">01</div>
+        <h3>🏢 Làm việc tại Studio</h3>
+        <ul>
+          <li>Nhiếp ảnh gia studio cưới</li>
+          <li>Nhiếp ảnh gia chân dung</li>
+          <li>Nhiếp ảnh gia sản phẩm</li>
+          <li>Trợ lý nhiếp ảnh</li>
+        </ul>
+      </div>
+      <div class="opp-card fi">
+        <div class="opp-num">02</div>
+        <h3>🌐 Tự do (Freelancer)</h3>
+        <ul>
+          <li>Nhận booking chụp cưới, sự kiện</li>
+          <li>Chụp hình sản phẩm cho shop online</li>
+          <li>Chụp hình content mạng xã hội</li>
+          <li>Chụp ảnh thời trang, lookbook</li>
+        </ul>
+      </div>
+      <div class="opp-card fi">
+        <div class="opp-num">03</div>
+        <h3>📡 Truyền thông & Báo chí</h3>
+        <ul>
+          <li>Phóng viên ảnh cho báo/tạp chí</li>
+          <li>Nhiếp ảnh gia cho agency quảng cáo</li>
+          <li>Content creator cho thương hiệu</li>
+          <li>Nhiếp ảnh gia sự kiện doanh nghiệp</li>
+        </ul>
+      </div>
+      <div class="opp-card fi">
+        <div class="opp-num">04</div>
+        <h3>💰 Thu nhập</h3>
+        <ul>
+          <li>Mới vào nghề: 5–10 triệu/tháng</li>
+          <li>Có kinh nghiệm: 15–30 triệu/tháng</li>
+          <li>Freelancer giỏi: 50–100 triệu/tháng</li>
+          <li>Chụp cưới/TVC: theo dự án</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LỜI KHUYÊN -->
+<section class="adv-sec">
+  <div class="slabel" style="color:var(--pink);text-align:center">✦ lời khuyên</div>
+  <h2 class="stitle fi" style="color:white;text-align:center;margin-bottom:10px">Lời Khuyên Cho Người Mới</h2>
+  <p class="sdesc fi" style="text-align:center;margin:0 auto 40px;max-width:600px">Những bí kíp từ các nhiếp ảnh gia có kinh nghiệm dành cho bạn.</p>
+  <div class="adv-grid">
+    <div class="adv-card fi"><div class="adv-num">01</div><h4>Học từ người giỏi hơn</h4><p>Theo dõi các nhiếp ảnh gia nổi tiếng, phân tích tại sao ảnh của họ đẹp và học theo phong cách đó.</p></div>
+    <div class="adv-card fi"><div class="adv-num">02</div><h4>Chụp thật nhiều mỗi ngày</h4><p>Không có con đường tắt — chỉ có thực hành liên tục mới giúp bạn tiến bộ nhanh trong nhiếp ảnh.</p></div>
+    <div class="adv-card fi"><div class="adv-num">03</div><h4>Đầu tư vào kiến thức</h4><p>Máy ảnh rẻ trong tay người giỏi vẫn tạo ra ảnh đẹp. Đừng nghĩ mua máy xịn là chụp đẹp ngay.</p></div>
+    <div class="adv-card fi"><div class="adv-num">04</div><h4>Xây dựng phong cách riêng</h4><p>Tìm và phát triển "chữ ký" riêng trong ảnh của bạn — màu sắc, bố cục, chủ đề mà bạn yêu thích.</p></div>
+    <div class="adv-card fi"><div class="adv-num">05</div><h4>Kết nối cộng đồng</h4><p>Tham gia các group nhiếp ảnh, photowalk cùng người khác để học hỏi và mở rộng mạng lưới.</p></div>
+    <div class="adv-card fi"><div class="adv-num">06</div><h4>Kiên trì với đam mê</h4><p>Giai đoạn đầu sẽ khó khăn, nhưng nếu thực sự yêu thích nhiếp ảnh, hãy kiên trì — thành công sẽ đến.</p></div>
+  </div>
+</section>
+
+<!-- QUOTE -->
+<div class="quote-sec">
+  <p>"Nhiếp ảnh là nghệ thuật của khoảnh khắc đông lạnh — nơi thời gian dừng lại và cảm xúc sống mãi."</p>
+  <span>✦ Photography ✦</span>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="flogo">📸 Nhiếp Ảnh Gia</div>
+  <p>Nghề nhiếp ảnh — nghệ thuật lưu giữ thời gian</p>
+  <p style="font-size:.8rem;color:#b39cc0;margin-top:4px">✨ Một bức ảnh đáng giá hơn ngàn lời nói ✨</p>
+  <div class="fcreators">
+    <p>🌸 Thực hiện bởi:</p>
+    <p style="margin:6px 0;font-size:1rem"><strong>Võ Thái Hà</strong> &amp; <strong>Ngô Ngọc Bích</strong></p>
+    <p style="color:#b97dd4;font-weight:700">📚 Lớp 12B1</p>
+  </div>
+  <p style="margin-top:22px;font-size:.78rem;color:#c9a8d8">Made with 💗 • 2025</p>
+</footer>
+
+<a href="#" class="totop">↑</a>
+
+<script>
+  const obs = new IntersectionObserver(e => e.forEach(x => x.isIntersecting && x.target.classList.add('vis')), {threshold:.08});
+  document.querySelectorAll('.fi').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
